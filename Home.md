@@ -21,7 +21,7 @@ This is a place to find documentation for NextAuth - and where future changes ar
 
 * .env
 * next-auth.config.js
-* next-auth.functions.js
+* [next-auth.functions.js](next-auth.functions.js)
   * find({id,email,emailToken,provider})
   * insert(user)
   * update(user)
