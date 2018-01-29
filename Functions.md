@@ -43,9 +43,13 @@ A fully populated user object looks something like this:
 }
 ````
 
-The User ID and Email Address Fields are assumed to be unique.
+The User ID and Email Address Fields are assumed to be unique (you don't need to enforce this, but they will be treated as such).
 
-It doesn't care what your User ID field is called - you define how User ID's are returned in `serialize()`.
+The `{provider}.id` fields will also be treated as unique - that is, a single oAuth account will only be allowed to be linked against a single user account (but a single user account can be linked to multiple oAuth accounts if each are with different providers).
+
+It doesn't care what your User ID field is called (e.g. `_id` or `id`) - you define how User ID's are returned in `serialize()`. You need to return this ID to the client via the `deserialize()` method, which how it it is exported.
+
+Only users who are signed in will have access to the response from `deserialize()` - and only for their own account. If you wish to keep your internal IDs completely private you could create a property like `externalId` and use that in place of `_id` in all methods.
 
 # Methods
 
@@ -89,6 +93,33 @@ find: ({id, email, emailToken, provider} = {}) => {
 ````
 
 ## insert(user)
+
+**insert(user)** is called when creating a new user.
+
+It is called when creating a user account when a sign in link is request for a new user:
+
+````javascript
+insert({
+  email: "j.smith@example.com",
+  emailToken: "123-456-ABC-DEF"
+})
+````
+
+It is also called when creating a new user who is signing in via oAuth:
+
+````javascript
+insert({
+  name: "J Smith",
+  email: "j.smith@example.com",
+  twitter: {
+    id: "123456",
+    accessToken: "123ABC",
+    refreshToken: "123ABC"
+  }
+})
+````
+
+It should return an instance of `Promise.resolve(user)` with a user object, that includes an ID value on it that can be read internally by the `serialize()` method.
 
 ### Example
 
