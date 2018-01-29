@@ -47,9 +47,7 @@ The User ID and Email Address Fields are assumed to be unique (you don't need to
 
 The `{provider}.id` fields will also be treated as unique - that is, a single oAuth account will only be allowed to be linked against a single user account (but a single user account can be linked to multiple oAuth accounts if each are with different providers).
 
-It doesn't care what your User ID field is called (e.g. `_id` or `id`) - you define how User ID's are returned in `serialize()`. You need to return this ID to the client via the `deserialize()` method, which how it it is exported.
-
-Only users who are signed in will have access to the response from `deserialize()` - and only for their own account. If you wish to keep your internal IDs completely private you could create a property like `externalId` and use that in place of `_id` in all methods.
+NextAuth doesn't care what your User ID field is called (e.g. `_id` or `id`) - you define how User IDs are returned in `serialize()`. This ID is exposed to the client via the `deserialize()` method.
 
 # Methods
 
@@ -143,6 +141,31 @@ insert: (user) => {
 
 ## update(user)
 
+The **update()** method is called with a full user object - as returned from **find()**.
+
+**update(user)** is called when creating a new email token for an existing user:
+
+````javascript
+update({
+  "_id":"5a6d87fe0bdf7621952b6877",
+  email: "j.smith@example.com",
+  emailToken: "123-456-ABC-DEF"
+})
+````
+
+It is also called when verifying a token - to expire the existing token and to mark the email address as verified:
+
+````javascript
+update({
+  "_id":"5a6d87fe0bdf7621952b6877",
+  email: "j.smith@example.com",
+  emailToken: null,
+  emailVerified: true
+})
+````
+
+It is also called when adding a new oAuth provider (linking accounts) and removing a provider (unlinking accounts).
+
 ### Example 
 
 The example below is for Mongo DB.
@@ -159,6 +182,8 @@ update: (user) => {
 ````
 
 ## remove(id)
+
+The remove(id) method should remove an account by ID - or at least mark it as 'to be deleted', depending on your data retention policy. This method is currently not called by NextAuth but support is planned in a future update.
 
 ### Example 
 
@@ -177,7 +202,15 @@ remove: (id) => {
 
 ## serialize(user)
 
-Seralize turns the value of the ID key from a User object
+Seralize turns the value of the ID key from a User object.
+
+**serialize(user)** needs to be able to return the User ID from both database objects (e.g. returned by **find()***) _and_ the simplified, public representations of user objects returned by **deserialize()**.
+
+If your database uses `._id` as the internal key for a User ID and `deserialize()` returns a public session object stores it in a key with a different name `.id`, your `serialize(id)` method needs to be able return an ID in both cases.
+
+It should return an instance of `Promise.resolve(id)` with the ID as a string as a response.
+
+_The response will be used internally when calling **deserialize(id)** and to call **find(id)**._
 
 ### Example 
 
@@ -185,7 +218,6 @@ The example below is for Mongo DB.
 
 ````javascript
 serialize: (user) => {
-  // Supports serialization from Mongo Object *and* deserialize() object
   if (user.id) {
     return Promise.resolve(user.id) 
   } else if (user._id) {
@@ -200,7 +232,9 @@ serialize: (user) => {
 
 Deseralize turns a User ID into a normalized User object that is exported to clients.
 
-It should not return private/sensitive fields.
+It should not return private/sensitive fields as users as the object returned by **deserialize(id)** will be sent to the client so it can display basic information needed to render pages when signed in - such as their name, email address and if they are an admin or not.
+
+Note: If you wish to keep your internal ID values completely private you could create a property like `externalId` on account creation (i.e. when **insert()** is called), and use that in place of `_id` everywhere.
 
 ### Example 
 
@@ -219,7 +253,7 @@ deserialize: (id) => {
         id: user._id,
         name: user.name,
         email: user.email,
-        emailVerified: user.emailVerified,
+        emailVerified: user.emailVerified || false,
         admin: user.admin || false
       })
     })
