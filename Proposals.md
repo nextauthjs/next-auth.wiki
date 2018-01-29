@@ -54,7 +54,9 @@ nextApp
 
 These could be the default and you could disable them all with a boolean attribute.
 
-The elements in these pages could also be exposed as components (e.g. `<NextAuth.SignInButton/>`, `<NextAuth.SignOutButton/>`). `NextAuth.Component` could also be exported as page template to automatically add session data to every page if used in place of `React.Component`.
+The elements in these pages could also be exposed as components (e.g. `<NextAuth.SignInButton/>`, `<NextAuth.SignOutButton/>`).
+
+A page could also be exported as `NextAuth.Component` to automatically add session data to every page if in place of `React.Component` when declaring a page.
 
 Note: These elements would perhaps be better bundled with NextAuthClient, to make separation of client and server payloads easier.
 
