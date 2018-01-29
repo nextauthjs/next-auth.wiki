@@ -64,3 +64,5 @@ EMAIL_PORT=465
 EMAIL_USERNAME=username@gmail.com
 EMAIL_PASSWORD=
 ````
+
+There are plans to simplify the initial set up process and simplify the API in future.
