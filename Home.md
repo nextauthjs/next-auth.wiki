@@ -2,6 +2,8 @@ This is a place to find documentation for NextAuth - and where future changes ar
 
 ## Documentation
 
+`@TODO Add documentation for each section`
+
 ### Routes
 
 * POST /auth/email/signin
@@ -37,3 +39,8 @@ This is a place to find documentation for NextAuth - and where future changes ar
 * next-auth.providers.js
 
 # Proposals
+
+# Examples
+
+* [Bundled Example](https://github.com/iaincollins/next-auth/tree/master/example) (simple)
+* [Nextjs Starter Project](https://nextjs-starter.now.sh) (more complex, live demo)
