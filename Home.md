@@ -17,17 +17,23 @@ This is a place to find documentation for NextAuth - and where future changes ar
 
 ### Pages
 
+* pages/auth/index.js
+* pages/auth/error.js
+* pages/auth/check-email.js
+* pages/auth/callback.js
+
 ### Configuration
 
 * .env
 * next-auth.config.js
-* [next-auth.functions.js](next-auth.functions.js)
+* [next-auth.functions.js](functions)
   * find({id,email,emailToken,provider})
   * insert(user)
   * update(user)
   * remove(id)
   * serialize(user)
   * deserialize(id)
+  * sendSigninEmail({email, url}) 
 * next-auth.providers.js
 
 # Proposals
