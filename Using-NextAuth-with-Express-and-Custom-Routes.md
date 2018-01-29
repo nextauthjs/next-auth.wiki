@@ -29,10 +29,10 @@ nextApp
 
   return nextAuth(nextApp, nextAuthOptions)
 })
-.then(nextAuthInstance => {
+.then(nextAuthApp.express => {
 
   // Get instance of Express from NextAuth instance
-  const express = nextAuthInstance.express
+  const express = nextAuthApp.express
 
   // Configure additional routes here
   express.use("/api/v1/users", () => {})
