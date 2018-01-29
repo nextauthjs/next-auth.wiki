@@ -33,7 +33,7 @@ nextApp
   const express = nextAuthOptions.express
 
   // Configure additional routes here
-  express.use("/api/v1/users", users);
+  express.use("/api/v1/users", () => {})
   
   // Default catch-all handler to allow Next.js to handle all other routes
   express.all('*', (req, res) => {
@@ -87,7 +87,7 @@ nextApp
   nextAuth(nextApp, nextAuthOptions)
   
   // Configure additional routes here
-  expressApp.use("/api/v1/users", users);
+  expressApp.use("/api/v1/users", () => {})
   
   // Default catch-all handler to allow Next.js to handle all other routes
   expressApp.all('*', (req, res) => {
