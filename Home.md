@@ -24,7 +24,9 @@ This is a place to find documentation for NextAuth - and where future changes ar
 * pages/auth/check-email.js
 * pages/auth/callback.js
 
-### Configuration
+### [Configuration](Configuration)
+
+Configuration can be the following files for easier maintenance:
 
 * .env
 * next-auth.config.js
