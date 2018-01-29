@@ -38,9 +38,9 @@ This is a place to find documentation for NextAuth - and where future changes ar
   * sendSigninEmail({email, url}) 
 * next-auth.providers.js
 
-# [Proposals](Proposals)
+### [Proposals](Proposals)
 
-# Examples
+### Examples
 
 * [Bundled Example](https://github.com/iaincollins/next-auth/tree/master/example) (simple)
 * [Nextjs Starter Project](https://nextjs-starter.now.sh) (more complex, live demo)
