@@ -1,5 +1,5 @@
 
-## Simpler Configuration
+## Proposed Simpler Configuration
 
 I'd like to simplify usage so all you need is an `index.js` file looks something like this:
 
@@ -47,33 +47,71 @@ nextApp
 })
 ````
 
-## Features
+## Proposed New Features
 
 * Built in, 'white labeled' pages for displaying a sign in dialog and linking/unlinking accounts.
 * Built in, 'white labeled' pages for callbacks, error handling and email token messages.
 
-These could be the default and you could disable them all with a boolean attribute.
+These could be the default but you could specify your own URLs:
 
-The elements in these pages could also be exposed as components (e.g. `<NextAuth.SignInButton/>`, `<NextAuth.SignOutButton/>`).
+````javascript
+pages: {
+  signin: "/signin",
+  callback: "/callback",
+  checkEmail: "/check-email",
+  error: "/error"
+}
+````
 
-A page could also be exported as `NextAuth.Component` to automatically add session data to every page if in place of `React.Component` when declaring a page.
+We could also expose the components used to make these pages (e.g. `<NextAuth.SignInButton/>`, `<NextAuth.SignOutButton/>`), to make it easier to add them to a site.
 
-Note: These elements would perhaps be better bundled with NextAuthClient, to make separation of client and server payloads easier.
+Going further, a basic page could also be exported as `NextAuth.Component` to automatically add session data to every page if in place of `React.Component` when declaring a page. It would otherwise work exactly like a React page in Next.js.
+
+**Example**
+
+````javascript
+import React from 'react'
+import { NextAuth } from 'next-auth'
+ 
+export default class extends NextAuth.Page {
+  render() {
+    if (this.props.session.user) {
+      return(
+        <React.Fragment>
+          <p>You are logged in as {this.props.session.user.name || this.props.session.user.email}.</p>
+          <NextAuth.SignOutButton/>
+        </React.Fragment>
+        )
+    } else {
+      return(
+        <React.Fragment>
+          <p>You are not logged in.</p>
+          <NextAuth.SignInButton/>
+        </React.Fragment>
+      )
+    }
+  }
+}
+````
+
+These components would take options like `<NextAUth.SignInButton className="btn btn-primary">` to allow them to be easily styled. They would be simple HTML elements with perhaps (optional) JavaScript behaviour bound to them.
+
+Note: These elements would perhaps be better bundled with NextAuthClient, to make separation of client and server payloads easier?
 
 * Bundled strategies for user databases - such as an in-memory DB, Mongo DB and MySQL - but you can still define your own.
 * Bundled strategies for session databases, but you can still define your own session store.
 
 If the database type in the connection string was unrecognised (e.g. not `mongodb://` or `mysql://`) then it could return an error, but if it is recognised it would load the appropriate config, connect (and check the table structure if an SQLDB) then return pre-configured strategy so it "just works" out of the box.
 
-NextAuth would of course need to be updated to only start once the promise returned by NextAuth.Users() and NextAuth.Sessions() had returned.
+NextAuth would of course need to be updated to only start once the promise returned by NextAuth.Users() and NextAuth.Sessions() had returned. That's a small bit of refactoring.
 
 * Provider configuration could be much simpler for common providers.
 
-We'd only bundle support for a few simple commonly used strategies - such as Facebook, Twitter and Google, but you'd still be able to define your own for any oAuth provider - and manage a providers.js config file as it works now.
+We'd only bundle support for a few simple commonly used strategies - such as Facebook, Twitter and Google, but you'd still be able to define your own for any oAuth provider - the same way they are already configured for NextAuth.
 
 For consistency, the providers.js method should probably always return a promise too.
 
-* Built in email templates
+* Built in email templates.
 
 I'd like to include nice looking HTML email templates for sending emails and bundle nodemailer.
 
