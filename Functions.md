@@ -7,8 +7,8 @@ You define how these are defined by customising the **next-auth.functions.js** f
 The config file **next-auth.functions.js** returns a promise with the following methods, all of which return a promise:
 
 * find({id,email,emailToken,provider})
-* insert(user)
-* update(user)
+* insert(user, oAuthProfile)
+* update(user, oAuthProfile)
 * remove(id)
 * serialize(user)
 * deserialize(id)
@@ -90,9 +90,9 @@ find: ({id, email, emailToken, provider} = {}) => {
 }
 ````
 
-## insert(user)
+## insert(user, oAuthProfile)
 
-**insert(user)** is called when creating a new user.
+**insert(user, oAuthProfile)** is called when creating a new user.
 
 It is called when creating a user account when a sign in link is request for a new user:
 
@@ -117,6 +117,8 @@ insert({
 })
 ````
 
+The `oAuthProfile` is only passed when signing in via oAuth. It contains all the properties associated with a users account on the oAuth providers service (e.g. location, avatar, etc.).
+
 It should return an instance of `Promise.resolve(user)` with a user object, that includes an ID value on it that can be read internally by the `serialize()` method.
 
 ### Example
@@ -139,11 +141,11 @@ insert: (user) => {
 }
 ````
 
-## update(user)
+## update(user, oAuthProfile)
 
 The **update()** method is called with a full user object - as returned from **find()**.
 
-**update(user)** is called when creating a new email token for an existing user:
+**update(user, oAuthProfile)** is called when creating a new email token for an existing user:
 
 ````javascript
 update({
@@ -163,6 +165,8 @@ update({
   emailVerified: true
 })
 ````
+
+The `oAuthProfile` is only passed when signing in via oAuth. It contains all the properties associated with a users account on the oAuth providers service (e.g. location, avatar, etc.).
 
 It is also called when adding a new oAuth provider (linking accounts) and removing a provider (unlinking accounts).
 
