@@ -32,8 +32,8 @@ This is a place to find documentation for NextAuth - and where future changes ar
 * next-auth.config.js
 * [next-auth.functions.js](functions)
   * find({id,email,emailToken,provider})
-  * insert(user)
-  * update(user)
+  * insert(user, oAuthProfile)
+  * update(user, oAuthProfile)
   * remove(id)
   * serialize(user)
   * deserialize(id)
