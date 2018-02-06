@@ -1,5 +1,6 @@
+# Proposals for NextAuth 2.0
 
-## Proposed Simpler Configuration
+## Simpler Configuration
 
 It's proposed to simplify the API for 2.0, so that instead of 3 configuration files all you would need would be this:
 
@@ -53,7 +54,7 @@ It would still be possible to define your own functions to integrate with a anot
 
 Some of the functions might change to make this easier, so that instead of general purpose `update()` and `insert()` methods they might be named after actions such as `createUser()`, `linkProvider()`, `unlinkProvider()`, `generateSigninToken()`, etc.
 
-## Proposed New Features
+## New Features
 
 ### NextAuth Pages
 
@@ -121,7 +122,7 @@ We'd only bundle support for a few simple commonly used strategies - such as Fac
 
 For consistency, the providers.js method should probably always return a promise too.
 
-### Better NextAuth Email
+### Better NextAuth Email
 
 * Built in email templates.
 
@@ -129,7 +130,7 @@ I'd like to include nice looking HTML email templates for sending emails and bun
 
 This behaviour should of course still be able to be overridden as it is now.
 
-### Bundle NextAuthClient
+### Bundle NextAuthClient
 
 I'd like to expose NextAuthClient directly in NextAuth (as NextAuth.Client) if this can be done simply and cleanly.
 
