@@ -1,8 +1,6 @@
-This is a place to find documentation for NextAuth - and where future changes are proposed.
+Documentation for NextAuth - and where existing functionality and future changes are outlined.
 
 ## Documentation
-
-`@TODO Add documentation for each section`
 
 ### Routes
 
