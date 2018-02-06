@@ -38,7 +38,7 @@ Documentation for NextAuth - and where existing functionality and future changes
   * sendSigninEmail({email, url}) 
 * next-auth.providers.js
 
-### [Proposals](Proposals)
+### [Proposal for v2.0](Proposals)
 
 ### Examples
 
