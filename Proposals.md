@@ -10,6 +10,11 @@ const nextAuth = require('next-auth')
 
 require('dotenv').load()
 
+const nextApp = next({
+  dir: '.',
+  dev: (process.env.NODE_ENV === 'development')
+})
+
 nextApp
 .prepare()
 .then(() => {
