@@ -29,21 +29,21 @@ nextApp
 
   return nextAuth(nextApp, nextAuthOptions)
 })
-.then(nextAuthApp.express => {
+.then(nextAuthApp => {
 
   // Get instance of Express from NextAuth instance
-  const express = nextAuthApp.express
+  const expressApp = nextAuthApp.expressApp
 
   // Configure additional routes here
-  express.use("/api/v1/users", () => {})
-  
+  expressApp.use("/api/v1/users", () => {})
+
   // Default catch-all handler to allow Next.js to handle all other routes
-  express.all('*', (req, res) => {
+  expressApp.all('*', (req, res) => {
     let nextRequestHandler = nextApp.getRequestHandler()
     return nextRequestHandler(req, res)
   })
 
-  express.listen(process.env.PORT, err => {
+  expressApp.listen(process.env.PORT, err => {
     if (err) throw err
     console.log('> Ready on http://localhost:' + process.env.PORT)
   })
