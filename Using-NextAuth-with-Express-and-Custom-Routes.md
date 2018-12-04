@@ -56,7 +56,7 @@ nextApp
 
 If you want to do stuff with Express **before** you call NextAuth, you can also pass an Express instance to it, which it will use if passed. You can re-use this instance after NextAuth has been added too.
 
-As with the first method, you'll also need avoid passing a port to to NextAuth and add Next.js fallback routing and start Express listening on a port yourself.
+As with the first method, you'll also need avoid passing a port to NextAuth and add Next.js fallback routing and start Express listening on a port yourself.
 
 ````javascript
 'use strict'
@@ -65,7 +65,7 @@ const next = require('next')
 const nextAuth = require('next-auth')
 const nextAuthConfig = require('./next-auth.config')
 
-// You can define a your own Express instance here and do stuff before passing
+// You can define your own Express instance here and do stuff before passing
 // it to NextAuth if you want
 const express = require('express')
 const expressApp = express()
@@ -87,10 +87,10 @@ nextApp
   nextAuthOptions.expressApp = expressApp
 
   nextAuth(nextApp, nextAuthOptions)
-  
+
   // Configure additional routes here
   expressApp.use("/api/v1/users", () => {})
-  
+
   // Default catch-all handler to allow Next.js to handle all other routes
   expressApp.all('*', (req, res) => {
     let nextRequestHandler = nextApp.getRequestHandler()
